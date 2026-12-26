@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berries Portal</title>
+<meta name="description" content="כל האפליקציות של Berries במקום אחד">
+<meta name="theme-color" content="#f4f1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#170f16" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon.svg" alt="">
+  <h1 dir="ltr">Berries Portal</h1>
+</header>
+<main>
+  <!-- אפליקציה חדשה: מעתיקים li שלם, ומחליפים קישור, ציור, שם ותיאור. צבע חדש מוסיפים ב-css/portal.css. -->
+  <ul class="apps">
+    <li>
+      <a class="app fit" href="https://roytzub.github.io/Berries-Fit/">
+        <svg viewBox="0 0 280 150" aria-hidden="true">
+          <path d="M112 66l-8-34c-2-12 5-20 17-20h38c12 0 19 8 17 20l-8 34" fill="none" stroke="#ffa9cb" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M97 138a54 50 0 1 1 86 0c-3 4-7 6-12 6h-62c-5 0-9-2-12-6z" fill="#fff"/>
+          <path d="M140 60c2-20 16-30 40-28-2 22-16 32-40 28z" fill="#8fd6a8"/>
+          <path d="M106 104a34 34 0 0 1 20-26" fill="none" stroke="#ffa9cb" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <h2>כושר</h2>
+        <p>משקל, אימונים וארוחות</p>
+      </a>
+    </li>
+    <li>
+      <a class="app games" href="https://roytzub.github.io/kids-games/">
+        <svg viewBox="0 0 280 150" aria-hidden="true">
+          <path d="M92 32h96c34 0 52 26 58 62 5 30-6 46-24 46-20 0-28-26-46-26h-72c-18 0-26 26-46 26-18 0-29-16-24-46 6-36 24-62 58-62z" fill="#fff"/>
+          <path d="M140 32c0-16 8-25 26-27 0 18-9 27-26 27z" fill="#8fd6a8"/>
+          <path d="M94 56v32M78 72h32" stroke="#3f5bd1" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="186" cy="54" r="10" fill="#d6337c"/><circle cx="186" cy="90" r="10" fill="#7a3fa8"/>
+          <circle cx="168" cy="72" r="10" fill="#3f5bd1"/><circle cx="204" cy="72" r="10" fill="#2c7a4b"/>
+        </svg>
+        <h2>משחקים</h2>
+        <p>חשבון, קריאה, שפה ואנגלית לילדים</p>
+      </a>
+    </li>
+  </ul>
+</main>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+@font-face { font-family: Fredoka; src: url(../fonts/fredoka-hebrew-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+590-5FF, U+20AA, U+FB1D-FB4F; }
+@font-face { font-family: Fredoka; src: url(../fonts/fredoka-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+0-FF, U+2000-206F, U+2212; }
+@font-face { font-family: Assistant; src: url(../fonts/assistant-hebrew-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+590-5FF, U+20AA, U+FB1D-FB4F; }
+@font-face { font-family: Assistant; src: url(../fonts/assistant-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0-FF, U+2000-206F, U+2212; }
+
+:root { color-scheme: light dark; --bg: #f4f1f6; --ink: #2a1524; --focus: #2a1524; }
+@media (prefers-color-scheme: dark) { :root { --bg: #170f16; --ink: #f6ebf1; --focus: #f6ebf1; } }
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 18px/1.5 Assistant, sans-serif; max-width: 880px; margin: auto;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+header img { width: 52px; height: 52px; border-radius: 15px; }
+h1, h2 { font-family: Fredoka, Assistant, sans-serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: 28px; }
+
+.apps { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.app { height: 100%; display: flex; flex-direction: column; border-radius: 28px; padding: 22px; color: #fff; background: var(--color); text-decoration: none; transition: transform .15s; }
+.app svg { display: block; width: 100%; height: 150px; margin-bottom: 14px; }
+.app h2 { font-size: 27px; }
+.app:active { transform: scale(.98); }
+.app:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.fit { --color: #b3205f; }
+.games { --color: #3f5bd1; }
+@media (hover: hover) { .app:hover { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover, .app:active { transform: none; } }
