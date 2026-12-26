@@ -1,28 +1,63 @@
-@font-face { font-family: Fredoka; src: url(../fonts/fredoka-hebrew-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+590-5FF, U+20AA, U+FB1D-FB4F; }
-@font-face { font-family: Fredoka; src: url(../fonts/fredoka-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+0-FF, U+2000-206F, U+2212; }
+@font-face { font-family: Bellefair; src: url(../fonts/bellefair-latin-400-normal.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Assistant; src: url(../fonts/assistant-hebrew-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+590-5FF, U+20AA, U+FB1D-FB4F; }
 @font-face { font-family: Assistant; src: url(../fonts/assistant-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0-FF, U+2000-206F, U+2212; }
 
-:root { color-scheme: light dark; --bg: #f4f1f6; --ink: #2a1524; --focus: #2a1524; }
-@media (prefers-color-scheme: dark) { :root { --bg: #170f16; --ink: #f6ebf1; --focus: #f6ebf1; } }
-
+/* --u היא יחידת הציור: 390 יחידות לרוחב המסך בטלפון. */
+:root { color-scheme: dark; --u: calc(min(100vw, 480px) / 390); --night: #140b1d; --ink: #f8ecf2; --soft: #d9c3d3; --unripe: #d5e6ae; }
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--ink); font: 400 18px/1.5 Assistant, sans-serif; max-width: 880px; margin: auto;
-  padding: calc(24px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+html { -webkit-text-size-adjust: 100%; background: var(--night); }
+body { min-height: 100vh; overflow-x: clip; color: var(--ink); font: 400 17px/1.4 Assistant, sans-serif;
+  background: radial-gradient(120% 620px at 85% 0, #4a1f4c 0, #26122f 45%, #140b1d 100%) no-repeat;
+  padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); }
+h1, h2 { font-family: Bellefair, serif; font-weight: 400; line-height: 1.05; direction: ltr; }
+svg { display: block; overflow: visible; }
+.defs { position: absolute; }
 
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-header img { width: 52px; height: 52px; border-radius: 15px; }
-h1, h2 { font-family: Fredoka, Assistant, sans-serif; font-weight: 600; line-height: 1.2; }
-h1 { font-size: 28px; }
+header, .apps { position: relative; width: calc(390 * var(--u)); margin: auto; }
+header { height: calc(130 * var(--u)); }
+h1 { position: absolute; top: calc(34 * var(--u)); left: calc(28 * var(--u)); font-size: calc(39 * var(--u)); }
+.start { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.apps { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.app { height: 100%; display: flex; flex-direction: column; border-radius: 28px; padding: 22px; color: #fff; background: var(--color); text-decoration: none; transition: transform .15s; }
-.app svg { display: block; width: 100%; height: 150px; margin-bottom: 14px; }
-.app h2 { font-size: 27px; }
-.app:active { transform: scale(.98); }
-.app:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.fit { --color: #b3205f; }
-.games { --color: #3f5bd1; }
-@media (hover: hover) { .app:hover { transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover, .app:active { transform: none; } }
+.apps { list-style: none; padding: 0; }
+.apps li { position: relative; height: calc(218 * var(--u)); }
+.twig { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.apps li:nth-child(even) .twig { transform: scaleX(-1); }
+.wide, .tip, .in { display: none; }
+.apps li:last-child .tip { display: inline; }
+.apps li:first-child .in { display: inline; }
+.apps li:last-child .on { display: none; }
+
+.app { position: absolute; inset: 0; color: inherit; text-decoration: none; }
+.berry { position: absolute; top: calc(38 * var(--u)); left: calc(234 * var(--u)); width: calc(132 * var(--u)); height: calc(132 * var(--u)); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.apps li:nth-child(even) .berry { left: calc(24 * var(--u)); }
+.text { position: absolute; top: calc(104 * var(--u)); translate: 0 -50%; left: calc(28 * var(--u)); width: calc(142 * var(--u)); display: grid; justify-items: left; gap: 6px; }
+.apps li:nth-child(even) .text { left: auto; right: calc(26 * var(--u)); width: calc(140 * var(--u)); justify-items: right; }
+.apps li:nth-child(even) h2 { text-align: right; }
+h2 { font-size: calc(33 * var(--u)); }
+p { color: var(--soft); font-size: 16px; line-height: 1.3; }
+.apps li:nth-child(odd) p { text-align: left; }
+.soon p { color: var(--unripe); border: 1px solid #b9cf8a; border-radius: 99px; padding: 2px 14px; }
+
+a.app:active .berry { transform: scale(.95); }
+.app:focus-visible { outline: none; }
+.app:focus-visible .berry { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 50%; }
+@media (hover: hover) { a.app:hover .berry { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .berry { transition: none; } a.app:hover .berry, a.app:active .berry { transform: none; } }
+
+/* במסך רחב הענף אופקי והפירות תלויים ממנו. */
+@media (min-width: 860px) {
+  :root { --u: 1px; }
+  body { background-size: 100% 100%; }
+  header { width: min(1080px, 100%); height: 210px; }
+  h1 { top: 72px; left: 40px; font-size: 56px; }
+  .start, .tall { display: none; }
+  .wide { display: block; }
+  .apps { width: min(1080px, 100%); display: grid; grid-template-columns: repeat(3, 1fr); }
+  .apps li { height: 440px; }
+  .apps li:nth-child(even) .twig { transform: none; }
+  .twig { height: 130px; }
+  .berry, .apps li:nth-child(even) .berry { top: 112px; left: calc(50% - 82px); width: 164px; height: 164px; }
+  .text, .apps li:nth-child(even) .text { inset: 304px 0 auto; width: auto; translate: none; justify-items: center; }
+  h2 { font-size: 36px; }
+  p { font-size: 18px; }
+}

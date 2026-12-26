@@ -5,45 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Berries Portal</title>
 <meta name="description" content="כל האפליקציות של Berries במקום אחד">
-<meta name="theme-color" content="#f4f1f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#170f16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#26122f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/portal.css">
 </head>
 <body>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <radialGradient id="fit" cx=".36" cy=".28" r=".85"><stop stop-color="#ff7fae"/><stop offset=".45" stop-color="#cf1f66"/><stop offset="1" stop-color="#5e0a36"/></radialGradient>
+    <radialGradient id="fit-glow"><stop offset=".6" stop-color="#e0286f" stop-opacity=".42"/><stop offset="1" stop-color="#e0286f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="games" cx=".36" cy=".28" r=".85"><stop stop-color="#93a8ff"/><stop offset=".45" stop-color="#4258d6"/><stop offset="1" stop-color="#161b62"/></radialGradient>
+    <radialGradient id="games-glow"><stop offset=".6" stop-color="#4c63ea" stop-opacity=".42"/><stop offset="1" stop-color="#4c63ea" stop-opacity="0"/></radialGradient>
+    <radialGradient id="finance" cx=".36" cy=".28" r=".85"><stop stop-color="#eaf3b8"/><stop offset=".45" stop-color="#a3b85e"/><stop offset="1" stop-color="#4b5e2c"/></radialGradient>
+    <radialGradient id="finance-glow"><stop offset=".6" stop-color="#9db45a" stop-opacity=".42"/><stop offset="1" stop-color="#9db45a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rim"><stop offset=".82" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></radialGradient>
+    <linearGradient id="lf" x2="1" y2=".6"><stop stop-color="#2d5a3c"/><stop offset="1" stop-color="#7fb27a"/></linearGradient>
+    <linearGradient id="ld" x2="1" y2=".6"><stop stop-color="#1d3a30"/><stop offset="1" stop-color="#3f6b50"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.4"/></filter>
+    <g id="leaf"><path d="M0 0C10-30 44-44 96-34 78 4 40 20 0 0z" fill="url(#lf)"/><path d="M0 0C10-30 44-44 96-34 60-30 28-18 0 0z" fill="#fff" opacity=".09"/><path d="M0 0C28-18 60-30 92-33M20-12l6-14M38-21l9-12M56-27l10-9M26-15l16 6M46-24l18 4" fill="none" stroke="#d8f0c8" stroke-opacity=".38" stroke-width="1.1"/></g>
+    <g id="leafd"><path d="M0 0C10-30 44-44 96-34 78 4 40 20 0 0z" fill="url(#ld)"/><path d="M0 0C10-30 44-44 96-34 60-30 28-18 0 0z" fill="#fff" opacity=".09"/><path d="M0 0C28-18 60-30 92-33M20-12l6-14M38-21l9-12M56-27l10-9M26-15l16 6M46-24l18 4" fill="none" stroke="#d8f0c8" stroke-opacity=".38" stroke-width="1.1"/></g>
+    <g id="shine"><circle r="66" fill="url(#rim)"/><ellipse cx="-25" cy="-34" rx="22" ry="11" transform="rotate(-36 -25 -34)" fill="#fff" opacity=".62" filter="url(#soft)"/><ellipse cx="20" cy="51" rx="28" ry="7" transform="rotate(-20 20 51)" fill="#fff" opacity=".22" filter="url(#soft)"/><g transform="translate(0 -63)" fill="#5d8a4d"><path d="M0-3C5 3 6 12 0 20-6 12-5 3 0-3z" transform="rotate(-70)"/><path d="M0-3C5 3 6 12 0 20-6 12-5 3 0-3z" transform="rotate(-35)"/><path d="M0-3C5 3 6 12 0 20-6 12-5 3 0-3z" transform="rotate(0)"/><path d="M0-3C5 3 6 12 0 20-6 12-5 3 0-3z" transform="rotate(35)"/><path d="M0-3C5 3 6 12 0 20-6 12-5 3 0-3z" transform="rotate(70)"/><circle r="5" fill="#41683a"/></g></g>
+    <path id="stem" d="M195 0C195 50 178 66 178 109S195 168 195 218" fill="none" stroke="#776a56" stroke-width="7" stroke-linecap="round"/>
+    <g id="stem-end" fill="none" stroke="#776a56" stroke-linecap="round"><path d="M195 0C195 50 182 90 172 150" stroke-width="6"/><use href="#leaf" transform="translate(172 150) rotate(70) scale(0.6)"/><use href="#leafd" transform="translate(173 146) rotate(132) scale(0.52)"/></g>
+    <g id="tall" fill="none" stroke="#776a56" stroke-linecap="round">
+      <path d="M194 12C240-6 296-4 300 40" stroke-width="4.500"/><use href="#leafd" transform="translate(181 86) rotate(-8) scale(0.55)"/>
+    </g>
+    <path id="wide-start" d="M360 50C420 20 560 60 1600-60" fill="none" stroke="#776a56" stroke-width="8"/>
+    <g id="wide" fill="none" stroke="#776a56" stroke-linecap="round">
+      <path d="M0 50C90 20 150 20 190 46S300 80 360 50" stroke-width="8"/>
+      <path d="M160 30C176 40 180 70 180 112" stroke-width="5"/><use href="#leaf" transform="translate(84 28) rotate(-24) scale(0.8)"/><use href="#leafd" transform="translate(250 62) rotate(20) scale(0.75)"/><use href="#leaf" transform="translate(300 64) rotate(-60) scale(0.6)"/>
+    </g>
+  </defs>
+</svg>
 <header>
-  <img src="icons/icon.svg" alt="">
-  <h1 dir="ltr">Berries Portal</h1>
+  <svg class="start" viewBox="0 0 390 130" aria-hidden="true"><path d="M2000-500L400 52C340 80 290 88 240 94 200 99 195 112 195 130" fill="none" stroke="#776a56" stroke-width="7"/><use href="#leaf" transform="translate(330 82) rotate(-150) scale(0.6)"/><use href="#leafd" transform="translate(212 102) rotate(176) scale(0.6)"/></svg>
+  <h1>Berries Portal</h1>
 </header>
 <main>
-  <!-- אפליקציה חדשה: מעתיקים li שלם, ומחליפים קישור, ציור, שם ותיאור. צבע חדש מוסיפים ב-css/portal.css. -->
+  <!-- אפליקציה חדשה: מעתיקים li שלם ומחליפים קישור, ציור, שם ותיאור. הענף ממשיך לבד.
+       צבע חדש לפרי: שני radialGradient למעלה (למשל fit ו-fit-glow).
+       אפליקציה שעוד לא מוכנה: div class="app soon" במקום קישור. -->
   <ul class="apps">
     <li>
-      <a class="app fit" href="https://roytzub.github.io/Berries-Fit/">
-        <svg viewBox="0 0 280 150" aria-hidden="true">
-          <path d="M112 66l-8-34c-2-12 5-20 17-20h38c12 0 19 8 17 20l-8 34" fill="none" stroke="#ffa9cb" stroke-width="14" stroke-linejoin="round"/>
-          <path d="M97 138a54 50 0 1 1 86 0c-3 4-7 6-12 6h-62c-5 0-9-2-12-6z" fill="#fff"/>
-          <path d="M140 60c2-20 16-30 40-28-2 22-16 32-40 28z" fill="#8fd6a8"/>
-          <path d="M106 104a34 34 0 0 1 20-26" fill="none" stroke="#ffa9cb" stroke-width="8" stroke-linecap="round"/>
+      <svg class="twig tall" viewBox="0 0 390 218" aria-hidden="true"><use class="on" href="#stem"/><use class="tip" href="#stem-end"/><use href="#tall"/></svg>
+      <svg class="twig wide" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true"><use class="in" href="#wide-start"/><use href="#wide"/></svg>
+      <a class="app" href="https://roytzub.github.io/Berries-Fit/">
+        <svg class="berry" viewBox="-66 -66 132 132" aria-hidden="true">
+          <circle cy="7" r="82" fill="url(#fit-glow)"/><circle r="66" fill="url(#fit)"/><use href="#shine"/>
+          <path transform="translate(0 9)" fill="none" stroke="#ffe3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M-14 0h28M-20-15v30M20-15v30M-30-8v16M30-8v16"/>
         </svg>
-        <h2>כושר</h2>
-        <p>משקל, אימונים וארוחות</p>
+        <div class="text"><h2>Berries Fit</h2><p>משקל, אימונים וארוחות</p></div>
       </a>
     </li>
     <li>
-      <a class="app games" href="https://roytzub.github.io/kids-games/">
-        <svg viewBox="0 0 280 150" aria-hidden="true">
-          <path d="M92 32h96c34 0 52 26 58 62 5 30-6 46-24 46-20 0-28-26-46-26h-72c-18 0-26 26-46 26-18 0-29-16-24-46 6-36 24-62 58-62z" fill="#fff"/>
-          <path d="M140 32c0-16 8-25 26-27 0 18-9 27-26 27z" fill="#8fd6a8"/>
-          <path d="M94 56v32M78 72h32" stroke="#3f5bd1" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="186" cy="54" r="10" fill="#d6337c"/><circle cx="186" cy="90" r="10" fill="#7a3fa8"/>
-          <circle cx="168" cy="72" r="10" fill="#3f5bd1"/><circle cx="204" cy="72" r="10" fill="#2c7a4b"/>
+      <svg class="twig tall" viewBox="0 0 390 218" aria-hidden="true"><use class="on" href="#stem"/><use class="tip" href="#stem-end"/><use href="#tall"/></svg>
+      <svg class="twig wide" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true"><use class="in" href="#wide-start"/><use href="#wide"/></svg>
+      <a class="app" href="https://roytzub.github.io/kids-games/">
+        <svg class="berry" viewBox="-66 -66 132 132" aria-hidden="true">
+          <circle cy="7" r="82" fill="url(#games-glow)"/><circle r="66" fill="url(#games)"/><use href="#shine"/>
+          <path transform="translate(0 9)" fill="none" stroke="#e6ebff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M-16-15h32c12 0 18 14 19 27 0 8-9 9-14 3l-6-7h-30l-6 7c-5 6-14 5-14-3 1-13 7-27 19-27zM-15-7v9M-19.500-2.500h9M12-5h.1M18 1h.1"/>
         </svg>
-        <h2>משחקים</h2>
-        <p>חשבון, קריאה, שפה ואנגלית לילדים</p>
+        <div class="text"><h2>Berries Games</h2><p>משחקי לימוד לילדים</p></div>
       </a>
+    </li>
+    <li>
+      <svg class="twig tall" viewBox="0 0 390 218" aria-hidden="true"><use class="on" href="#stem"/><use class="tip" href="#stem-end"/><use href="#tall"/></svg>
+      <svg class="twig wide" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true"><use class="in" href="#wide-start"/><use href="#wide"/></svg>
+      <div class="app soon">
+        <svg class="berry" viewBox="-66 -66 132 132" aria-hidden="true">
+          <circle cy="7" r="82" fill="url(#finance-glow)"/><circle r="66" fill="url(#finance)"/><use href="#shine"/>
+          <path transform="translate(0 9)" fill="none" stroke="#38481f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M-26 18h52M-18 10v-9M-4 10v-17M10 10v-12M24 10v-26M-18-10l14-10 13 6 14-13"/>
+        </svg>
+        <div class="text"><h2>Berries Finance</h2><p>בדרך</p></div>
+      </div>
     </li>
   </ul>
 </main>
